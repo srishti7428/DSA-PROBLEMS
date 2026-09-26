@@ -1,0 +1,28 @@
+1class Solution {
+2public:
+3    int longestSubarray(vector<int>& nums, int k) {
+4        vector<int> m = nums;
+5        int n = nums.size();
+6        int ans = 0;
+7        for (int i = 0; i < n; i++) {
+8            long long sum = 0;
+9            unordered_set<int> seen;
+10            for (int j = i; j < n; j++) {
+11                sum += nums[j];
+12                int s1 = (2LL * nums[j]) % k;
+13                if (s1 < 0) {
+14                    s1 += k;
+15                }
+16                seen.insert(s1);
+17                int s2 = sum % k;
+18                if (s2 < 0) {
+19                    s2 += k;
+20                }
+21                if (s2 == 0 || seen.count(s2)) {
+22                    ans = max(ans, j - i + 1);
+23                }
+24            }
+25        }
+26        return ans;
+27    }
+28};
